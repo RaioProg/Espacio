@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
 </head>
 <body>
     <section class="login-section">
@@ -15,14 +16,19 @@
         <label for="nick">Login in</label>
         <input type="text" name="nick" placeholder="Username">
         <input type="password" name="contrasena" placeholder="Password" class="password-input">
-        <button type="submit" onclick="enviar('login')">Login</button>
+        <button type="submit" id="login-btn">Login</button>
+        <span id="login-error" class="error-message"></span>
     </div>
     <div class="register-form">
         <label for="new_username">Create Account</label>
         <input type="text" name="new_username" placeholder="New Username">
+        <input type="email" name="new_email" placeholder="New Email" class="password-input">
         <input type="password" name="new_password" placeholder="New Password" class="password-input">
-        <button type="submit" onclick="enviar('register')">Register</button>
+        <input type="password" name="confirm_password" placeholder="Confirm Password" class="password-input">
+        <button type="submit" id="register-btn">Register</button>
+        <span id="register-error" class="error-message"></span>
     </div>
     </section>
+    <script src="script/script.js"></script>
 </body>
 </html>

@@ -3,6 +3,8 @@ body{
   background-image: url(../media/fondo.png);
   background-size: cover;
   background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
   overflow: hidden;
   width: 100%;
   height: 100%;
@@ -12,17 +14,17 @@ div{
   flex-direction: column;
   justify-content: center;  
   align-items: center;
-  width: 400px;
-  height: 250px;
+  height: 320px;
   gap: 10px;
+  padding: 0 20px 0 20px;
 }
 .login-section{
   display: flex;
   flex-direction: row;
   justify-content: center;  
   align-items: center;
-  width: 600px;
-  height: 250px;
+  width: 800px;
+  height: 320px;
   margin: 470px auto 0 auto;
   background-color: rgba(47, 151, 248, 0.8);
   border: 1px solid rgb(25, 74, 119);
@@ -34,6 +36,12 @@ div label, div input, div button{
   font-optical-sizing: auto;
   font-style: normal;
   letter-spacing: 1px;
+}
+.login-form{
+  gap: 25px;
+  justify-content: start;
+  padding: auto;
+  margin-top: 50px;
 }
 
 div label{
@@ -60,5 +68,45 @@ div button{
   border-radius: 5px;
 }
 .login-form{
-  border-right: 5px solid rgb(25, 74, 119);
+  padding: auto 0;
+}
+.register-form{
+  padding: auto 0;
+  width: 500px;
+  display: grid;
+  grid-template-rows: repeat(3, 60px);
+  grid-template-columns: repeat(2, 230px);
+  gap: 0px;
+  justify-items: center;
+  align-items: center; 
+  border-left: 5px solid rgb(25, 74, 119);
+}
+.register-form label{
+  grid-area: 1 / 1 / 2 / 3;
+  text-align: center;
+}
+.register-form input:nth-child(2){
+  grid-area: 2 / 1 / 2 / 2;
+}
+.register-form input:nth-child(3){
+  grid-area: 3 / 1 / 3 / 2;
+}
+.register-form input:nth-child(4){
+  grid-area: 2 / 2 / 2 / 3;
+}
+.register-form input:nth-child(5){
+  grid-area: 3 / 2 / 3 / 3;
+}
+.register-form button{
+  grid-area: 3 / 1 / 5 / 3;
+}
+.error-message {
+  position: absolute;
+  color: red;
+  font-size: 14px;
+  margin-top: 3px;
+  text-transform: uppercase;
+  font-family: "Nunito Sans", sans-serif;
+  font-optical-sizing: auto;
+  top :740px;
 }

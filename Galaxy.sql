@@ -1,6 +1,6 @@
 
 create database if not exists galaxy;
-
+use galaxy;
 create table usuario (
     id_usuario             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nick                   VARCHAR(30)  NOT NULL UNIQUE,
@@ -95,3 +95,19 @@ CREATE TABLE informe (
     FOREIGN KEY (id_mision) REFERENCES mision(id_mision),
     FOREIGN KEY (id_destinatario) REFERENCES usuario(id_usuario)
 );
+
+delimiter $$
+
+drop procedure if exists Registro$$
+create procedure Registro(in _username varchar(64), in _email varchar(255), in _password_hash varchar(255), out eror int)
+begin
+  if _username = '' then set eror = -1;
+  elseif exists (select 1 from usuarios where username = _username) then set eror = -2;
+  elseif _password_hash = '' then set eror = -3;
+  else
+    insert into usuarios(username, email, password_hash) values (_username, _email, _password_hash);
+    set eror = 0;
+  end if;
+end$$
+
+delimiter ;	
