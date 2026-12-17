@@ -16,14 +16,14 @@ div{
   align-items: center;
   height: 320px;
   gap: 10px;
-  padding: 0 20px 0 20px;
+  padding: 0 40px;
 }
 .login-section{
   display: flex;
   flex-direction: row;
   justify-content: center;  
   align-items: center;
-  width: 800px;
+  width: 880px;
   height: 320px;
   margin: 470px auto 0 auto;
   background-color: rgba(47, 151, 248, 0.8);
